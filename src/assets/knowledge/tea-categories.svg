@@ -1,0 +1,52 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F3EFE4"/>
+  <rect x="58" y="62" width="844" height="416" rx="28" fill="#FFFDF8"/>
+  <text x="88" y="116" fill="#274536" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">六大茶类与代表色泽</text>
+  <text x="88" y="150" fill="#6A756D" font-size="18" font-family="Microsoft YaHei, Arial">从鲜绿到乌润，工艺和氧化程度共同塑造干茶与汤色</text>
+
+  <g transform="translate(88 188)">
+    <g>
+      <ellipse cx="72" cy="84" rx="72" ry="32" fill="#D6B280"/>
+      <path d="M39 94C55 54 89 38 105 88C89 118 55 124 39 94Z" fill="#5E8D4E"/>
+      <path d="M52 89C67 60 86 56 96 85C83 103 67 106 52 89Z" fill="#7AA261"/>
+      <text x="20" y="164" fill="#274536" font-size="20" font-family="Microsoft YaHei, Arial" font-weight="700">绿茶</text>
+    </g>
+
+    <g transform="translate(180 0)">
+      <ellipse cx="72" cy="84" rx="72" ry="32" fill="#D6B280"/>
+      <path d="M39 94C55 54 89 38 105 88C89 118 55 124 39 94Z" fill="#A8A247"/>
+      <path d="M52 89C67 60 86 56 96 85C83 103 67 106 52 89Z" fill="#C2B34A"/>
+      <text x="20" y="164" fill="#274536" font-size="20" font-family="Microsoft YaHei, Arial" font-weight="700">黄茶</text>
+    </g>
+
+    <g transform="translate(360 0)">
+      <ellipse cx="72" cy="84" rx="72" ry="32" fill="#D6B280"/>
+      <path d="M39 94C55 54 89 38 105 88C89 118 55 124 39 94Z" fill="#C6A85E"/>
+      <path d="M52 89C67 60 86 56 96 85C83 103 67 106 52 89Z" fill="#E4D2A1"/>
+      <text x="20" y="164" fill="#274536" font-size="20" font-family="Microsoft YaHei, Arial" font-weight="700">白茶</text>
+    </g>
+
+    <g transform="translate(540 0)">
+      <ellipse cx="72" cy="84" rx="72" ry="32" fill="#D6B280"/>
+      <path d="M39 94C55 54 89 38 105 88C89 118 55 124 39 94Z" fill="#4F7A4E"/>
+      <path d="M52 89C67 60 86 56 96 85C83 103 67 106 52 89Z" fill="#8B5F2F"/>
+      <text x="20" y="164" fill="#274536" font-size="20" font-family="Microsoft YaHei, Arial" font-weight="700">乌龙茶</text>
+    </g>
+  </g>
+
+  <g transform="translate(178 352)">
+    <g>
+      <ellipse cx="72" cy="84" rx="72" ry="32" fill="#D6B280"/>
+      <path d="M39 94C55 54 89 38 105 88C89 118 55 124 39 94Z" fill="#8B4A2C"/>
+      <path d="M52 89C67 60 86 56 96 85C83 103 67 106 52 89Z" fill="#B65F34"/>
+      <text x="20" y="164" fill="#274536" font-size="20" font-family="Microsoft YaHei, Arial" font-weight="700">红茶</text>
+    </g>
+
+    <g transform="translate(360 0)">
+      <ellipse cx="72" cy="84" rx="72" ry="32" fill="#D6B280"/>
+      <path d="M39 94C55 54 89 38 105 88C89 118 55 124 39 94Z" fill="#523B2A"/>
+      <path d="M52 89C67 60 86 56 96 85C83 103 67 106 52 89Z" fill="#6C5240"/>
+      <text x="20" y="164" fill="#274536" font-size="20" font-family="Microsoft YaHei, Arial" font-weight="700">黑茶</text>
+    </g>
+  </g>
+</svg>

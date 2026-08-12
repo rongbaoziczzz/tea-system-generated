@@ -1,0 +1,25 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F1ECE5"/>
+  <rect x="58" y="58" width="844" height="424" rx="30" fill="#FCFAF7"/>
+  <text x="88" y="116" fill="#3F3227" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">普洱 / 黑茶仓储陈化</text>
+  <text x="88" y="148" fill="#726A61" font-size="18" font-family="Microsoft YaHei, Arial">后发酵茶在仓储环境中逐步转向陈香、醇厚与顺滑</text>
+
+  <g transform="translate(110 188)">
+    <rect x="0" y="54" width="210" height="188" rx="26" fill="#E0D0BC"/>
+    <circle cx="104" cy="148" r="64" fill="#6A4A34"/>
+    <circle cx="104" cy="148" r="42" fill="#7F5A41"/>
+    <text x="50" y="274" fill="#3F3227" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">茶饼</text>
+
+    <rect x="256" y="30" width="190" height="212" rx="26" fill="#D8C4AB"/>
+    <rect x="292" y="64" width="118" height="146" rx="18" fill="#936943"/>
+    <path d="M310 94H392" stroke="#B78D63" stroke-width="8" stroke-linecap="round"/>
+    <path d="M310 126H392" stroke="#B78D63" stroke-width="8" stroke-linecap="round"/>
+    <path d="M310 158H392" stroke="#B78D63" stroke-width="8" stroke-linecap="round"/>
+    <text x="304" y="274" fill="#3F3227" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">茶仓</text>
+
+    <rect x="494" y="54" width="210" height="188" rx="26" fill="#E6D8C5"/>
+    <path d="M548 168C573 102 620 86 652 164C628 202 574 208 548 168Z" fill="#4B3324"/>
+    <path d="M570 156C592 131 620 131 638 160" stroke="#70503B" stroke-width="8" stroke-linecap="round"/>
+    <text x="538" y="274" fill="#3F3227" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">陈化叶样</text>
+  </g>
+</svg>

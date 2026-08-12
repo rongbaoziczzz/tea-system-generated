@@ -1,0 +1,2 @@
+ALTER TABLE tea_history_records
+  ADD COLUMN o2 DECIMAL(10,2) NULL AFTER co2

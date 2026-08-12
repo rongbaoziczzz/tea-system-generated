@@ -1,0 +1,20 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F7F2E8"/>
+  <rect x="58" y="58" width="844" height="424" rx="30" fill="#FFFEFC"/>
+  <text x="88" y="116" fill="#5D4B38" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">白茶萎凋场景</text>
+  <text x="88" y="148" fill="#7A736A" font-size="18" font-family="Microsoft YaHei, Arial">日光、通风与摊叶厚度影响白毫、甜润感和香气纯净度</text>
+
+  <g transform="translate(90 178)">
+    <rect x="0" y="136" width="780" height="146" rx="28" fill="#E8D6B3"/>
+    <rect x="46" y="94" width="688" height="96" rx="24" fill="#D8BE91"/>
+    <ellipse cx="390" cy="142" rx="290" ry="44" fill="#EFE5D1"/>
+    <path d="M164 154C215 90 284 76 340 146C286 190 214 193 164 154Z" fill="#BCAA73"/>
+    <path d="M388 150C444 84 522 72 579 146C528 196 441 196 388 150Z" fill="#D8C89C"/>
+    <path d="M208 149C248 116 280 116 310 150" stroke="#F5F0E6" stroke-width="8" stroke-linecap="round"/>
+    <path d="M442 146C481 115 517 116 548 147" stroke="#F5F0E6" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="670" cy="56" r="28" fill="#F6D784"/>
+    <path d="M670 8V0" stroke="#F6D784" stroke-width="8" stroke-linecap="round"/>
+    <path d="M716 54H724" stroke="#F6D784" stroke-width="8" stroke-linecap="round"/>
+    <path d="M703 24L710 17" stroke="#F6D784" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

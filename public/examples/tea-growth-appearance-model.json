@@ -1,0 +1,80 @@
+{
+  "modelName": "茶树处理外形联动示例模型",
+  "modelVersion": "appearance-demo-1.0.0",
+  "description": "演示不同处理剂量如何同时驱动生长预测、冠幅、株高、叶密度、叶色、胁迫和下垂度。",
+  "targetName": "鲜叶生长指数",
+  "predictionMode": "delta",
+  "featureOrder": ["freshLeafIndex", "futureDays", "treatmentDose"],
+  "weights": { "freshLeafIndex": 0.018, "futureDays": 0.72, "treatmentDose": 2.4 },
+  "intercept": -0.8,
+  "constraints": {
+    "minPrediction": 20,
+    "maxPrediction": 120,
+    "minConfidence": 0.65,
+    "maxConfidence": 0.97
+  },
+  "appearanceModels": {
+    "canopyWidth": {
+      "featureOrder": ["freshLeafIndex", "futureDays", "treatmentDose"],
+      "weights": { "freshLeafIndex": 0.004, "futureDays": 0.018, "treatmentDose": 0.18 },
+      "intercept": 1.45,
+      "min": 1.2,
+      "max": 2.9
+    },
+    "canopyHeight": {
+      "featureOrder": ["freshLeafIndex", "futureDays", "treatmentDose"],
+      "weights": { "freshLeafIndex": 0.002, "futureDays": 0.012, "treatmentDose": 0.12 },
+      "intercept": 0.72,
+      "min": 0.65,
+      "max": 1.45
+    },
+    "leafDensity": {
+      "featureOrder": ["freshLeafIndex", "treatmentDose"],
+      "weights": { "freshLeafIndex": 0.003, "treatmentDose": 0.12 },
+      "intercept": 0.48,
+      "min": 0.2,
+      "max": 1.2
+    },
+    "leafColorIndex": {
+      "featureOrder": ["healthScore", "treatmentDose"],
+      "weights": { "healthScore": 0.0015, "treatmentDose": 0.075 },
+      "intercept": 0.58,
+      "min": 0.45,
+      "max": 0.98
+    },
+    "stressIndex": {
+      "featureOrder": ["pestRisk", "treatmentDose"],
+      "weights": { "pestRisk": 0.8, "treatmentDose": -0.15 },
+      "intercept": 0.35,
+      "min": 0,
+      "max": 1
+    },
+    "droop": {
+      "featureOrder": ["pestRisk", "treatmentDose"],
+      "weights": { "pestRisk": 0.55, "treatmentDose": -0.1 },
+      "intercept": 0.24,
+      "min": 0,
+      "max": 1
+    }
+  },
+  "appearanceMapping": {
+    "canopyWidthScale": { "field": "predictedCanopyWidth", "input": [1.5, 2.2], "output": [0.82, 1.28] },
+    "canopyHeightScale": { "field": "predictedCanopyHeight", "input": [0.75, 1.2], "output": [0.84, 1.22] },
+    "canopyDepthScale": { "field": "predictedLeafDensity", "input": [0.5, 1], "output": [0.88, 1.16] },
+    "leafDensity": { "field": "predictedLeafDensity", "input": [0.45, 1], "output": [0.2, 1] },
+    "leafColorIndex": { "field": "predictedLeafColor", "input": [0.55, 0.9], "output": [0, 1] },
+    "stressIndex": { "field": "predictedStressIndex", "input": [0, 1], "output": [0, 1] },
+    "droop": { "field": "predictedDroop", "input": [0, 1], "output": [0, 1] }
+  },
+  "plotTreatments": {
+    "A-01": { "treatmentId": "control", "treatmentName": "对照组", "features": { "treatmentDose": 0 } },
+    "A-02": { "treatmentId": "treatment-low", "treatmentName": "低剂量处理", "features": { "treatmentDose": 0.5 } },
+    "B-01": { "treatmentId": "treatment-medium", "treatmentName": "中剂量处理", "features": { "treatmentDose": 1 } },
+    "B-02": { "treatmentId": "treatment-high", "treatmentName": "高剂量处理", "features": { "treatmentDose": 1.5 } }
+  },
+  "recommendedActions": {
+    "low": "维持当前处理并继续监测外形与鲜叶指标。",
+    "medium": "复核处理剂量、土壤水分和叶色变化。",
+    "high": "暂停追加处理并安排人工检查。"
+  }
+}

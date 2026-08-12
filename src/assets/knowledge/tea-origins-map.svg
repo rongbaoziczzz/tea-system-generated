@@ -1,0 +1,25 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F4F1E9"/>
+  <rect x="58" y="58" width="844" height="424" rx="30" fill="#FFFEFB"/>
+  <text x="88" y="116" fill="#294437" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">中国名优茶产区示意</text>
+  <text x="88" y="148" fill="#6C746C" font-size="18" font-family="Microsoft YaHei, Arial">用教学地图快速认识江南、闽南闽北、西南等主要产茶带</text>
+
+  <g transform="translate(90 176)">
+    <path d="M130 48L226 20L330 36L400 92L458 90L560 128L646 212L620 292L530 318L468 286L392 300L318 272L244 282L192 240L118 228L86 160L130 48Z" fill="#D9E6C8" stroke="#9FB38E" stroke-width="6"/>
+    <circle cx="300" cy="134" r="14" fill="#3D6D45"/>
+    <circle cx="364" cy="172" r="14" fill="#3D6D45"/>
+    <circle cx="412" cy="196" r="14" fill="#3D6D45"/>
+    <circle cx="446" cy="230" r="14" fill="#3D6D45"/>
+    <circle cx="516" cy="248" r="14" fill="#3D6D45"/>
+
+    <rect x="584" y="34" width="160" height="210" rx="24" fill="#F4F0E7"/>
+    <circle cx="614" cy="76" r="8" fill="#3D6D45"/>
+    <text x="634" y="82" fill="#294437" font-size="18" font-family="Microsoft YaHei, Arial">西湖龙井 / 碧螺春</text>
+    <circle cx="614" cy="116" r="8" fill="#3D6D45"/>
+    <text x="634" y="122" fill="#294437" font-size="18" font-family="Microsoft YaHei, Arial">黄山毛峰 / 祁门红茶</text>
+    <circle cx="614" cy="156" r="8" fill="#3D6D45"/>
+    <text x="634" y="162" fill="#294437" font-size="18" font-family="Microsoft YaHei, Arial">武夷岩茶 / 铁观音</text>
+    <circle cx="614" cy="196" r="8" fill="#3D6D45"/>
+    <text x="634" y="202" fill="#294437" font-size="18" font-family="Microsoft YaHei, Arial">普洱茶 / 滇红</text>
+  </g>
+</svg>

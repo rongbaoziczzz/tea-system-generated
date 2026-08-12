@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS tea_history_records (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  node_code VARCHAR(64) NOT NULL,
+  node_name VARCHAR(128) NOT NULL,
+  temp DECIMAL(10,2) NOT NULL,
+  hum DECIMAL(10,2) NOT NULL,
+  co2 DECIMAL(10,2) NOT NULL,
+  o2 DECIMAL(10,2) NULL,
+  light DECIMAL(10,2) NOT NULL,
+  soil DECIMAL(10,2) NULL,
+  rain DECIMAL(10,2) NOT NULL DEFAULT 0,
+  wind DECIMAL(10,2) NOT NULL DEFAULT 0,
+  source_device VARCHAR(128) NULL,
+  is_anomaly TINYINT(1) NOT NULL DEFAULT 0,
+  is_offline TINYINT(1) NOT NULL DEFAULT 0,
+  recorded_at DATETIME NOT NULL,
+  date_str VARCHAR(10) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_date_str (date_str),
+  INDEX idx_node_code (node_code),
+  INDEX idx_recorded_at (recorded_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

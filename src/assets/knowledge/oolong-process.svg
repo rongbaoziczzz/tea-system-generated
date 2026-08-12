@@ -1,0 +1,26 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F4EFE7"/>
+  <rect x="58" y="58" width="844" height="424" rx="30" fill="#FFFDFC"/>
+  <text x="88" y="116" fill="#2E4335" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">乌龙茶做青与焙火</text>
+  <text x="88" y="148" fill="#74736C" font-size="18" font-family="Microsoft YaHei, Arial">晒青、摇青、炒青与焙火共同塑造花香和熟香层次</text>
+
+  <g transform="translate(90 198)">
+    <circle cx="120" cy="100" r="76" fill="#F0E0BF"/>
+    <path d="M78 127C102 63 142 49 169 120C145 159 102 169 78 127Z" fill="#638C4E"/>
+    <path d="M96 110C127 72 149 72 162 116" stroke="#A55F39" stroke-width="9" stroke-linecap="round"/>
+    <text x="68" y="208" fill="#2E4335" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">做青</text>
+
+    <circle cx="390" cy="100" r="76" fill="#EDD7B2"/>
+    <ellipse cx="390" cy="109" rx="52" ry="40" fill="#936034"/>
+    <path d="M352 118C372 90 410 88 427 120" stroke="#5F3B20" stroke-width="9" stroke-linecap="round"/>
+    <text x="338" y="208" fill="#2E4335" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">炒青</text>
+
+    <circle cx="660" cy="100" r="76" fill="#E4D6C2"/>
+    <path d="M620 126C644 72 682 62 704 122C683 154 642 164 620 126Z" fill="#80512D"/>
+    <path d="M632 84C650 68 677 66 694 83" stroke="#D6B46F" stroke-width="7" stroke-linecap="round"/>
+    <text x="608" y="208" fill="#2E4335" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">焙火</text>
+
+    <path d="M198 100H312" stroke="#B6A37B" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 16"/>
+    <path d="M468 100H582" stroke="#B6A37B" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 16"/>
+  </g>
+</svg>

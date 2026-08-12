@@ -1,0 +1,28 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F5F1E8"/>
+  <rect x="58" y="60" width="844" height="420" rx="30" fill="#FFFEFB"/>
+  <text x="88" y="118" fill="#284235" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">冲泡与审评</text>
+  <text x="88" y="150" fill="#6E746E" font-size="18" font-family="Microsoft YaHei, Arial">器具、水温、投茶量和出汤节奏共同决定风味呈现</text>
+
+  <g transform="translate(112 192)">
+    <ellipse cx="158" cy="150" rx="134" ry="26" fill="#E7DCC8"/>
+    <path d="M74 72H242L220 150H96L74 72Z" fill="#FFFFFF" stroke="#D7CCBA" stroke-width="8"/>
+    <ellipse cx="158" cy="72" rx="84" ry="24" fill="#FFFFFF" stroke="#D7CCBA" stroke-width="8"/>
+    <ellipse cx="158" cy="90" rx="70" ry="16" fill="#C98843"/>
+    <path d="M265 92C283 92 295 105 295 124C295 145 282 156 262 156" stroke="#D7CCBA" stroke-width="8" stroke-linecap="round"/>
+
+    <g transform="translate(396 0)">
+      <ellipse cx="76" cy="166" rx="76" ry="20" fill="#E7DCC8"/>
+      <path d="M18 92H134L120 166H32L18 92Z" fill="#FFF7EA" stroke="#D7CCBA" stroke-width="8"/>
+      <ellipse cx="76" cy="92" rx="58" ry="16" fill="#FFF7EA" stroke="#D7CCBA" stroke-width="8"/>
+      <ellipse cx="76" cy="103" rx="45" ry="11" fill="#E0B05F"/>
+    </g>
+
+    <g transform="translate(580 0)">
+      <ellipse cx="66" cy="166" rx="66" ry="18" fill="#E7DCC8"/>
+      <path d="M16 104H116L104 166H28L16 104Z" fill="#FFF7EA" stroke="#D7CCBA" stroke-width="8"/>
+      <ellipse cx="66" cy="104" rx="50" ry="14" fill="#FFF7EA" stroke="#D7CCBA" stroke-width="8"/>
+      <ellipse cx="66" cy="114" rx="38" ry="10" fill="#8A5834"/>
+    </g>
+  </g>
+</svg>

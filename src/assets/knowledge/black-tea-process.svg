@@ -1,0 +1,26 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="32" fill="#F5ECE4"/>
+  <rect x="58" y="58" width="844" height="424" rx="30" fill="#FFFCFA"/>
+  <text x="88" y="116" fill="#4E2E22" font-size="30" font-family="Microsoft YaHei, Arial" font-weight="700">红茶工艺流程</text>
+  <text x="88" y="148" fill="#7A655E" font-size="18" font-family="Microsoft YaHei, Arial">萎凋、揉捻、发酵、干燥形成红汤红叶与蜜甜香</text>
+
+  <g transform="translate(88 198)">
+    <rect x="0" y="34" width="168" height="132" rx="24" fill="#F5E7DD"/>
+    <path d="M44 118C64 62 105 48 126 112C104 150 64 158 44 118Z" fill="#6B9A57"/>
+    <text x="48" y="200" fill="#4E2E22" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">萎凋</text>
+
+    <rect x="206" y="34" width="168" height="132" rx="24" fill="#F1DED3"/>
+    <path d="M240 120C270 78 313 72 336 124C305 150 266 151 240 120Z" fill="#8B5A32"/>
+    <text x="254" y="200" fill="#4E2E22" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">揉捻</text>
+
+    <rect x="412" y="34" width="168" height="132" rx="24" fill="#F8EBDD"/>
+    <ellipse cx="496" cy="100" rx="54" ry="38" fill="#A94030"/>
+    <path d="M456 112C474 84 518 84 536 112" stroke="#6B241C" stroke-width="8" stroke-linecap="round"/>
+    <text x="460" y="200" fill="#4E2E22" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">发酵</text>
+
+    <rect x="618" y="34" width="168" height="132" rx="24" fill="#F4E2D5"/>
+    <ellipse cx="702" cy="103" rx="48" ry="34" fill="#BA6F38"/>
+    <path d="M666 112C686 86 718 84 734 111" stroke="#7D451F" stroke-width="8" stroke-linecap="round"/>
+    <text x="666" y="200" fill="#4E2E22" font-size="22" font-family="Microsoft YaHei, Arial" font-weight="700">干燥</text>
+  </g>
+</svg>

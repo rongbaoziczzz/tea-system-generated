@@ -1,0 +1,1 @@
+{"extends":"@tsconfig/node22/tsconfig.json","include":["vite.config.ts","vitest.config.ts","playwright.config.ts","eslint.config.ts"],"compilerOptions":{"composite":true,"module":"ESNext","moduleResolution":"Bundler","types":["node"]}}

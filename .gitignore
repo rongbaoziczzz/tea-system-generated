@@ -1,0 +1,15 @@
+node_modules
+backend/node_modules
+dist
+playwright-report
+test-results
+.DS_Store
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.log
+model-sources/*.glb
+!model-sources/README.md
