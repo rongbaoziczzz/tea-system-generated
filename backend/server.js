@@ -9,13 +9,17 @@ import { ensureMigrationSchema, runMigrations } from './services/migrationServic
 import { initializeUserAuth } from './services/userService.js'
 import { logger } from './utils/logger.js'
 import { historyCollectorScheduler } from './services/historyCollectorScheduler.js'
+import { serialSensorService } from './services/serialSensorService.js'
+import { initializeApplication } from './services/applicationInitializer.js'
 
-const initializeApplication = async () => {
-  await db.query('SELECT 1')
-  await ensureMigrationSchema()
-  await Promise.all([initializeUserAuth(), ensureHistorySchema(), ensureBusinessStateSchema()])
-  await ensureDeviceSchema()
-  await runMigrations()
+const applicationDependencies = {
+  database: db,
+  ensureMigrationSchema,
+  initializeUserAuth,
+  ensureHistorySchema,
+  ensureBusinessStateSchema,
+  ensureDeviceSchema,
+  runMigrations,
 }
 
 const isExistingServerHealthy = async () => {
@@ -48,8 +52,7 @@ export const startServer = async () => {
     return null
   }
 
-  await initializeApplication()
-  await initializeApplication()
+  await initializeApplication(applicationDependencies)
   const app = createApp()
   const server = await new Promise((resolve, reject) => {
     const instance = app.listen(config.server.port, config.server.host)
@@ -65,6 +68,7 @@ export const startServer = async () => {
     environment: config.environment,
   })
   historyCollectorScheduler.start()
+  serialSensorService.start()
 
   let shuttingDown = false
   const shutdown = async (signal) => {
@@ -73,6 +77,7 @@ export const startServer = async () => {
     logger.info('server.shutdown.started', { signal })
 
     await historyCollectorScheduler.stop()
+    await serialSensorService.stop()
     await new Promise((resolve) => server.close(resolve))
     await db.end()
     redis.disconnect()

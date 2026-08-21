@@ -8,6 +8,7 @@ const EMPTY_HISTORY = Object.freeze({
   co2: [],
   o2: [],
   light: [],
+  soil: [],
   rain: [],
   wind: [],
 })

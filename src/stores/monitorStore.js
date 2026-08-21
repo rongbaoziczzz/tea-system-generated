@@ -190,14 +190,14 @@ const buildHistoryState = (records) => {
 const buildSensorTable = (latest) => {
   if (!latest) {
     return [
-      { name: '温度', value: '--', unit: '°C', status: 'normal' },
-      { name: '湿度', value: '--', unit: '%', status: 'normal' },
-      { name: 'CO2', value: '--', unit: 'ppm', status: 'normal' },
-      { name: '氧气', value: '--', unit: '%', status: 'normal' },
-      { name: '光照', value: '--', unit: 'Lux', status: 'normal' },
-      { name: '土壤湿度', value: '--', unit: '%', status: 'normal' },
-      { name: '雨量', value: '--', unit: 'mm', status: 'normal' },
-      { name: '风速', value: '--', unit: 'm/s', status: 'normal' },
+      { name: '冠层温度', value: '--', unit: '°C', status: 'normal' },
+      { name: '冠层湿度', value: '--', unit: '%', status: 'normal' },
+      { name: '冠层 CO2', value: '--', unit: 'ppm', status: 'normal' },
+      { name: '冠层氧气', value: '--', unit: '%', status: 'normal' },
+      { name: '冠层光照', value: '--', unit: 'Lux', status: 'normal' },
+      { name: '根区土壤湿度', value: '--', unit: '%', status: 'normal' },
+      { name: '冠层雨量', value: '--', unit: 'mm', status: 'normal' },
+      { name: '冠层风速', value: '--', unit: 'm/s', status: 'normal' },
     ]
   }
 
@@ -211,14 +211,14 @@ const buildSensorTable = (latest) => {
   const wind = toNumber(latest.wind ?? latest.windSpeed, 0)
 
   return [
-    { name: '温度', value: temp.toFixed(1), unit: '°C', status: temp > 35 || temp < 5 ? 'warning' : 'normal' },
-    { name: '湿度', value: hum.toFixed(1), unit: '%', status: hum > 90 || hum < 30 ? 'warning' : 'normal' },
-    { name: 'CO2', value: co2.toFixed(0), unit: 'ppm', status: co2 > 1500 ? 'warning' : 'normal' },
-    { name: '氧气', value: o2 === null ? '--' : o2.toFixed(1), unit: '%', status: o2 !== null && o2 < 19 ? 'warning' : 'normal' },
-    { name: '光照', value: light.toFixed(0), unit: 'Lux', status: light > 8000 ? 'warning' : 'normal' },
-    { name: '土壤湿度', value: soil === null ? '--' : soil.toFixed(1), unit: '%', status: soil !== null && (soil < 35 || soil > 80) ? 'warning' : 'normal' },
-    { name: '雨量', value: rain.toFixed(1), unit: 'mm', status: rain > 20 ? 'warning' : 'normal' },
-    { name: '风速', value: wind.toFixed(1), unit: 'm/s', status: wind > 8 ? 'warning' : 'normal' },
+    { name: '冠层温度', value: temp.toFixed(1), unit: '°C', status: temp > 35 || temp < 5 ? 'warning' : 'normal' },
+    { name: '冠层湿度', value: hum.toFixed(1), unit: '%', status: hum > 90 || hum < 30 ? 'warning' : 'normal' },
+    { name: '冠层 CO2', value: co2.toFixed(0), unit: 'ppm', status: co2 > 1500 ? 'warning' : 'normal' },
+    { name: '冠层氧气', value: o2 === null ? '--' : o2.toFixed(1), unit: '%', status: o2 !== null && o2 < 19 ? 'warning' : 'normal' },
+    { name: '冠层光照', value: light.toFixed(0), unit: 'Lux', status: light > 8000 ? 'warning' : 'normal' },
+    { name: '根区土壤湿度', value: soil === null ? '--' : soil.toFixed(1), unit: '%', status: soil !== null && (soil < 35 || soil > 80) ? 'warning' : 'normal' },
+    { name: '冠层雨量', value: rain.toFixed(1), unit: 'mm', status: rain > 20 ? 'warning' : 'normal' },
+    { name: '冠层风速', value: wind.toFixed(1), unit: 'm/s', status: wind > 8 ? 'warning' : 'normal' },
   ]
 }
 
@@ -340,6 +340,7 @@ export const useMonitorStore = defineStore('monitor', () => {
   const isVisitor = computed(() => currentUser.value?.role === ROLE_VISITOR)
 
   let autoTimer = null
+  let serverSyncPromise = null
 
   const persistSession = (user, token = authToken.value) => {
     currentUser.value = user || null
@@ -484,20 +485,29 @@ export const useMonitorStore = defineStore('monitor', () => {
       syncFromStorage()
       return
     }
+    if (serverSyncPromise) return serverSyncPromise
 
-    const [historyResult, devices] = await Promise.all([
-      queryHistoryPage({ page: 1, pageSize: 200 }),
-      remoteDeviceService.getList(),
-    ])
-    const records = Array.isArray(historyResult?.records)
-      ? historyResult.records.slice().reverse()
-      : []
+    serverSyncPromise = (async () => {
+      const [historyResult, devices] = await Promise.all([
+        queryHistoryPage({ page: 1, pageSize: 200 }),
+        remoteDeviceService.getList(),
+      ])
+      const records = Array.isArray(historyResult?.records)
+        ? historyResult.records.slice().reverse()
+        : []
 
-    historyData.value = buildHistoryState(records)
-    sensorTableData.value = buildSensorTable(records[records.length - 1] || null)
-    alarmLogs.value = buildServerAlarmLogs(records)
-    deviceSummary.value = buildDeviceSummary(devices)
-    return { records, devices }
+      historyData.value = buildHistoryState(records)
+      sensorTableData.value = buildSensorTable(records[records.length - 1] || null)
+      alarmLogs.value = buildServerAlarmLogs(records)
+      deviceSummary.value = buildDeviceSummary(devices)
+      return { records, devices }
+    })()
+
+    try {
+      return await serverSyncPromise
+    } finally {
+      serverSyncPromise = null
+    }
   }
 
   const syncFromStorage = () => {

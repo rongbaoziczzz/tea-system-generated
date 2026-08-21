@@ -19,6 +19,7 @@ import { requireSensorIngestAuth } from '../middleware/sensorIngestAuth.js'
 import { createFixedWindowRateLimit } from '../middleware/rateLimit.js'
 import { config } from '../config.js'
 import { redis } from '../redis.js'
+import { serialSensorService } from '../services/serialSensorService.js'
 
 const router = express.Router()
 const requireWriteAccess = requireAnyRole(USER_ROLE_ADMIN, USER_ROLE_RESEARCHER)
@@ -74,6 +75,7 @@ router.get(
       data: {
         ...historyCollectorScheduler.getStatus(),
         push: getSensorIngestStatus(),
+        serial: serialSensorService.getStatus(),
       },
     })
   })

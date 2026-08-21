@@ -42,6 +42,14 @@ const readList = (name, fallback) =>
     .map((item) => item.trim())
     .filter(Boolean)
 
+const readEnum = (name, fallback, allowed) => {
+  const value = readString(name, fallback).toLowerCase()
+  if (!allowed.includes(value)) {
+    throw new Error(`${name} must be one of: ${allowed.join(', ')}`)
+  }
+  return value
+}
+
 export const config = Object.freeze({
   environment: readString('NODE_ENV', 'development'),
   server: Object.freeze({
@@ -112,6 +120,22 @@ export const config = Object.freeze({
       max: 24 * 60 * 60 * 1000,
     }),
     collectOnStart: readBoolean('SENSOR_COLLECT_ON_START', false),
+  }),
+  serial: Object.freeze({
+    portPath: readString('SENSOR_SERIAL_PORT', ''),
+    baudRate: readInteger('SENSOR_SERIAL_BAUD_RATE', 9600, { min: 300, max: 921600 }),
+    dataBits: readInteger('SENSOR_SERIAL_DATA_BITS', 8, { min: 5, max: 8 }),
+    stopBits: readInteger('SENSOR_SERIAL_STOP_BITS', 1, { min: 1, max: 2 }),
+    parity: readEnum('SENSOR_SERIAL_PARITY', 'none', ['none', 'odd', 'even', 'mark', 'space']),
+    reconnectMs: readInteger('SENSOR_SERIAL_RECONNECT_MS', 5000, { min: 500, max: 60000 }),
+    frameSettleMs: readInteger('SENSOR_SERIAL_FRAME_SETTLE_MS', 250, { min: 0, max: 5000 }),
+    optionalMaxAgeMs: readInteger('SENSOR_SERIAL_OPTIONAL_MAX_AGE_MS', 60000, {
+      min: 1000,
+      max: 24 * 60 * 60 * 1000,
+    }),
+    nodeCode: readString('SENSOR_SERIAL_NODE_CODE', 'TEA-PCB-01'),
+    nodeName: readString('SENSOR_SERIAL_NODE_NAME', '茶树冠层与根区监测节点'),
+    sourceDevice: readString('SENSOR_SERIAL_SOURCE_DEVICE', 'serial-gateway-pcb-01'),
   }),
   device: Object.freeze({
     commandUrl: readString('DEVICE_COMMAND_URL', ''),

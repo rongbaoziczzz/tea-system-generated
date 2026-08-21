@@ -2,6 +2,7 @@ export const HOME_METRIC_LABELS = Object.freeze({
   temp: '温湿度',
   gas: 'CO2/O2',
   env: '光照/雨量',
+  soil: '根区水分',
   wind: '风速',
 })
 
@@ -201,6 +202,30 @@ const createEnvironmentSeries = (metric, history, gradientFactory) => {
     }
   }
 
+  if (metric === 'soil') {
+    return {
+      yAxis: [{ name: '土壤湿度(%)', type: 'value', min: 0, max: 100, ...axis }],
+      series: [
+        {
+          name: '根区土壤湿度',
+          type: 'line',
+          smooth: true,
+          data: history.soil,
+          connectNulls: true,
+          symbol: 'circle',
+          symbolSize: 7,
+          lineStyle: { width: 3, color: '#16a34a' },
+          itemStyle: { color: '#16a34a' },
+          areaStyle: createAreaStyle(
+            gradientFactory,
+            'rgba(22,163,74,0.24)',
+            'rgba(22,163,74,0.02)'
+          ),
+        },
+      ],
+    }
+  }
+
   return {
     yAxis: [
       { name: '温度(°C)', type: 'value', position: 'left', ...axis },
@@ -251,6 +276,7 @@ export const buildEnvironmentChartOption = (
     co2: sourceHistory.co2 || [],
     o2: sourceHistory.o2 || [],
     light: sourceHistory.light || [],
+    soil: sourceHistory.soil || [],
     rain: sourceHistory.rain || [],
     wind: sourceHistory.wind || [],
   }

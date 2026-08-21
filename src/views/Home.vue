@@ -181,6 +181,7 @@
                 <el-radio-button label="temp">温湿度</el-radio-button>
                 <el-radio-button label="gas">CO2/O2</el-radio-button>
                 <el-radio-button label="env">光照/雨量</el-radio-button>
+                <el-radio-button label="soil">根区水分</el-radio-button>
                 <el-radio-button label="wind">风速</el-radio-button>
               </el-radio-group>
             </div>
@@ -469,6 +470,7 @@ import 'driver.js/dist/driver.css'
 import { useMonitorStore } from '@/stores/monitorStore'
 import { useMonitorDashboardData } from '@/composables/useMonitorDashboardData'
 import { useHistoryDashboardSummary } from '@/composables/useHistoryDashboardSummary'
+import { useLiveMonitorPolling } from '@/composables/useLiveMonitorPolling'
 import {
   HOME_METRIC_LABELS,
   buildChemicalChartOption,
@@ -626,11 +628,18 @@ const syncDashboardSummary = async () => {
   }
 }
 
+useLiveMonitorPolling({
+  store,
+  syncSummary: syncDashboardSummary,
+  onError: (label, error) => {
+    console.error(`Home live ${label} sync failed:`, error)
+  },
+})
+
 watch(
   () => store.historyData,
   () => {
     updateChart()
-    void syncDashboardSummary()
   },
   { deep: true }
 )

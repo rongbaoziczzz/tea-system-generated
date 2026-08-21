@@ -22,7 +22,7 @@
         <!-- 左侧 -->
         <section class="side-column">
           <div class="panel">
-            <div class="panel-title">实时环境监测 (Live)</div>
+            <div class="panel-title">冠层与根区实时监测 (Live)</div>
             <div class="panel-body env-panel-body">
               <div class="env-item" v-for="item in envData" :key="item.name">
                 <div class="env-icon">
@@ -100,6 +100,7 @@ import {
 import { useMonitorStore } from '@/stores/monitorStore';
 import { useMonitorDashboardData } from '@/composables/useMonitorDashboardData';
 import { useHistoryDashboardSummary } from '@/composables/useHistoryDashboardSummary';
+import { useLiveMonitorPolling } from '@/composables/useLiveMonitorPolling';
 import { useDataScreenVisualizations } from '@/composables/useDataScreenVisualizations';
 import { deviceService } from '@/services/deviceService';
 import {
@@ -131,10 +132,10 @@ const dailySummary = ref({
 });
 
 const envData = ref([
-  { name: '空气温度', value: '--', unit: '℃', icon: Sunny },
-  { name: '空气湿度', value: '--', unit: '%', icon: Cloudy },
-  { name: '光照强度', value: '--', unit: 'Lux', icon: Sunny },
-  { name: '土壤湿度', value: '--', unit: '%', icon: Pouring }
+  { name: '冠层温度', value: '--', unit: '℃', icon: Sunny },
+  { name: '冠层湿度', value: '--', unit: '%', icon: Cloudy },
+  { name: '冠层光照', value: '--', unit: 'Lux', icon: Sunny },
+  { name: '根区土壤湿度', value: '--', unit: '%', icon: Pouring }
 ]);
 
 const {
@@ -175,11 +176,12 @@ const syncData = () => {
   const latestTemp = getLatestMetric(history.temp);
   const latestHum = getLatestMetric(history.hum);
   const latestLight = getLatestMetric(history.light);
+  const latestSoil = getLatestMetric(history.soil);
 
   envData.value[0].value = Number.isFinite(latestTemp) ? latestTemp.toFixed(1) : '--';
   envData.value[1].value = Number.isFinite(latestHum) ? latestHum.toFixed(0) : '--';
   envData.value[2].value = Number.isFinite(latestLight) ? latestLight.toFixed(0) : '--';
-  envData.value[3].value = '--';
+  envData.value[3].value = Number.isFinite(latestSoil) ? latestSoil.toFixed(1) : '--';
 
   updateRadar(Number.isFinite(latestTemp) ? latestTemp : 24, Number.isFinite(latestLight) ? latestLight : 3000);
   updateBarChart(dailySummary.value.labels, dailySummary.value.values);
@@ -215,11 +217,18 @@ const syncHistorySummary = async () => {
   }
 };
 
+useLiveMonitorPolling({
+  store,
+  syncSummary: syncHistorySummary,
+  onError: (label, error) => {
+    console.error(`Data screen live ${label} sync failed:`, error);
+  },
+});
+
 watch(
   () => [historyData.value, sensorTableRows.value, alarmLogRows.value, deviceSummary.value],
   () => {
     syncData();
-    void syncHistorySummary();
   },
   { deep: true }
 );

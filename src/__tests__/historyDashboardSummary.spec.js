@@ -37,11 +37,11 @@ describe('useHistoryDashboardSummary', () => {
 
     const summary = useHistoryDashboardSummary()
     const first = summary.refresh()
-    const second = await summary.refresh()
+    const second = summary.refresh()
 
-    expect(second).toBe(null)
+    expect(second).toBe(first)
     resolvers.forEach((resolve) => resolve({ total: 1, records: [] }))
-    await first
+    await Promise.all([first, second])
     expect(queryHistoryPage).toHaveBeenCalledTimes(2)
   })
 })

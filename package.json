@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "node scripts/clean-dist.js && vite build",
@@ -11,17 +14,18 @@
     "pretest:e2e": "npm run build",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
+    "test:structure": "node scripts/enterprise-audit.mjs",
+    "test:smoke": "npm run test:structure && npm run build && npm --prefix backend run test:smoke && playwright test e2e/vue.spec.ts",
     "lint": "eslint . --ext .js,.vue,.ts --max-warnings=0",
     "typecheck": "vue-tsc --noEmit",
     "backend:dev": "npm --prefix backend run dev",
     "backend:start": "npm --prefix backend start",
-    "check": "npm run lint && npm run typecheck && npm run test:unit -- --run && npm run build && npm --prefix backend test",
+    "check": "npm run test:structure && npm run lint && npm run typecheck && npm run test:unit -- --run && npm run build && npm --prefix backend test",
     "check:all": "npm run check && npm run test:e2e"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
     "axios": "^1.13.6",
-    "crypto-js": "^4.2.0",
     "driver.js": "^1.4.0",
     "echarts": "^5.6.0",
     "element-plus": "^2.9.7",

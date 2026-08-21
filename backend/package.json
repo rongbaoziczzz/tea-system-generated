@@ -2,11 +2,15 @@
   "name": "tea-history-backend",
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:smoke": "node --test tests/applicationInitializer.test.js tests/infrastructure.test.js tests/serialFrameParser.test.js tests/serialRecordAccumulator.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

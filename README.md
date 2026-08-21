@@ -2,6 +2,8 @@
 
 Vue 3 前端与 Express 后端组成的茶园监测、历史数据、设备管理和数字孪生演示系统。
 
+本次真实 PCB 接入、架构调整和质量体系说明见 [PROJECT_OPTIMIZATION.md](./PROJECT_OPTIMIZATION.md)，企业测试结论见 [TEST_REPORT.md](./TEST_REPORT.md)。
+
 ## 运行要求
 
 - Node.js 22+
@@ -43,11 +45,12 @@ npm run dev
 ## 工程检查
 
 ```bash
+npm run test:smoke
 npm run check
 npm run check:all
 ```
 
-`npm run check` 会依次执行前端静态检查、类型检查、单元测试、生产构建和后端测试。`npm run check:all` 还会使用生产预览服务执行端到端测试。生产构建会先清理 `dist`，避免旧哈希文件累积。
+`npm run test:smoke` 会执行结构审计、生产构建、后端健康与串口关键链路测试，并用生产预览验证登录页。`npm run check` 会依次执行结构审计、前端静态检查、类型检查、单元测试、生产构建和后端测试。`npm run check:all` 还会使用生产预览服务执行完整端到端测试。生产构建会先清理 `dist`，避免旧哈希文件累积。
 
 原始 GLB 模型仅保存在本地 `model-sources` 工作目录，不进入版本控制和部署产物；浏览器只加载 `public/assets/tea-tree-single.glb`。需要重新生成运行时模型时，按 `model-sources/README.md` 执行。
 
@@ -107,6 +110,34 @@ X-Sensor-Api-Key: <backend/.env 中的 SENSOR_INGEST_API_KEY>
 ```
 
 `nodeCode`、采集时间、温度、湿度、CO2 和光照为必填项；氧气、土壤湿度、降雨和风速可选。单次批量上限由 `SENSOR_PUSH_BATCH_LIMIT` 控制，默认 100 条。历史页面在真实模式下会自动检测新增记录并刷新，数据库同时更新对应设备的在线状态和最新传感数据。
+
+## 9600 波特率串口 PCB 接入
+
+后端可以直接读取串口通讯 PCB，把冠层 PCB 与根区 PCB 的数据合并后写入历史数据库，首页和数据大屏在真实模式下每 3 秒自动刷新。先在 `backend/.env` 中配置实际串口号：
+
+```env
+SENSOR_SERIAL_PORT=COM5
+SENSOR_SERIAL_BAUD_RATE=9600
+SENSOR_SERIAL_NODE_CODE=TEA-PCB-01
+SENSOR_SERIAL_NODE_NAME=茶树冠层与根区监测节点
+SENSOR_SERIAL_SOURCE_DEVICE=serial-gateway-pcb-01
+```
+
+串口采用 UTF-8 文本、每行一帧，行尾使用 `\r\n` 或 `\n`。支持组合 JSON：
+
+```json
+{"eventId":"frame-001","canopy":{"temp":24.6,"hum":68.2,"co2":526,"o2":20.8,"lux":4300},"root":{"soilMoisture":57.1}}
+```
+
+也支持 SSCOM 中常见的键值帧：
+
+```text
+TEMP=24.6,HUM=68.2,CO2=526,O2=20.8,LIGHT=4300,SOIL=57.1,RAIN=0,WIND=1.7
+```
+
+温度、湿度、CO2 和光照是形成一条监测记录所需的冠层字段；根区 PCB 可以单独发送 `SOIL=57.1`，后端会在短时间内与冠层帧合并，较晚到达时则用于下一条冠层记录。可选字段默认只在 60 秒内复用，避免根区设备离线后持续展示陈旧数值；可通过 `SENSOR_SERIAL_OPTIONAL_MAX_AGE_MS` 调整。串口断开后会自动重连，登录后可通过 `GET /api/history/collector-status` 查看 `serial` 连接、接收和入库状态。
+
+Windows 的同一个 COM 口通常只能由一个程序占用。使用后端正式采集前应关闭 SSCOM 对该串口的连接；需要调试原始帧时再停止后端并打开 SSCOM。
 
 ## 数字孪生模型接口
 

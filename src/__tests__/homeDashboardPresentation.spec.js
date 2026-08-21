@@ -46,4 +46,13 @@ describe('home dashboard presentation', () => {
     expect(option.series[0].data).toBe(history.co2)
     expect(option.yAxis).toHaveLength(2)
   })
+
+  it('builds a root-zone soil moisture series', () => {
+    const history = { times: ['10:00'], soil: [57.1] }
+    const option = buildEnvironmentChartOption('soil', history)
+
+    expect(option.series).toHaveLength(1)
+    expect(option.series[0].name).toBe('根区土壤湿度')
+    expect(option.series[0].data).toBe(history.soil)
+  })
 })
